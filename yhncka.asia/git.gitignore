@@ -1,0 +1,7 @@
+# 配置文件
+.env
+config.php
+
+#缓存/日志
+runtime
+logs/

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>代理后台登录</title>
+<style>
+body{height:100vh;margin:0;background:#f6f7fb;display:flex;align-items:center;justify-content:center;font-family:system-ui}
+.box{width:340px;background:#fff;padding:30px;border-radius:14px;box-shadow:0 2px 15px rgba(0,0,0,0.05)}
+h2{text-align:center;margin-bottom:20px;color:#165DFF}
+input{width:100%;box-sizing:border-box;padding:11px;margin:8px 0;border:1px solid #e0e0e0;border-radius:6px}
+button{width:100%;padding:11px;background:#165DFF;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.tip{color:red;text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>代理后台登录</h2>
+<p class="tip" id="tip"></p>
+<input type="text" id="user" placeholder="代理账号">
+<input type="password" id="pass" placeholder="密码">
+<button onclick="login()">登录</button>
+</div>
+
+<script>
+async function login(){
+    let u = document.getElementById('user').value.trim();
+    let p = document.getElementById('pass').value.trim();
+    let tip = document.getElementById('tip');
+
+    if(!u || !p){ tip.innerText = '请输入账号密码'; return; }
+
+    let fd = new FormData();
+    fd.append('u',u);
+    fd.append('p',p);
+
+    let res = await fetch('check.php',{method:'POST',body:fd});
+    let d = await res.json();
+
+    tip.innerText = d.msg;
+    if(d.code===1) location.href='index.php';
+}
+</script>
+</body>
+</html>
